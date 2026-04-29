@@ -1,21 +1,21 @@
+import java.util.Scanner;
+
 public class Main {
+
+    // Method to get slot number
+    public static int getSlotInput() {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter slot number (1 to 9): ");
+        int slot = sc.nextInt();
+
+        return slot;
+    }
+
     public static void main(String[] args) {
 
-        char[][] board = new char[3][3];
+        int slotNumber = getSlotInput();
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
-        }
-
-        System.out.println("Tic Tac Toe Board:");
-
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
-        }
+        System.out.println("You selected slot: " + slotNumber);
     }
 }
