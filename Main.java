@@ -1,21 +1,35 @@
 public class Main {
+
     public static void main(String[] args) {
 
-        char[][] board = new char[3][3];
+        char currentPlayer = 'X';
+        boolean gameOver = false;
+        int turnCount = 0;
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
+        while (!gameOver) {
+
+            System.out.println("Turn " + (turnCount + 1));
+            System.out.println("Player " + currentPlayer + " move");
+
+            turnCount++;
+
+            // Sample logic for demo
+            if (turnCount == 5) {
+                System.out.println("Win Detected!");
+                gameOver = true;
+            } else if (turnCount == 9) {
+                System.out.println("Draw Detected!");
+                gameOver = true;
+            } else {
+                // Switch turn
+                if (currentPlayer == 'X') {
+                    currentPlayer = 'O';
+                } else {
+                    currentPlayer = 'X';
+                }
             }
         }
 
-        System.out.println("Tic Tac Toe Board:");
-
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
-        }
+        System.out.println("Game Over");
     }
 }
