@@ -1,21 +1,24 @@
+import java.util.Scanner;
+
 public class Main {
+
+    // Method to convert slot to row and column
+    public static void convertSlot(int slot) {
+
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
+
+        System.out.println("Row Index: " + row);
+        System.out.println("Column Index: " + col);
+    }
+
     public static void main(String[] args) {
 
-        char[][] board = new char[3][3];
+        Scanner sc = new Scanner(System.in);
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
-        }
+        System.out.print("Enter slot number (1 to 9): ");
+        int slot = sc.nextInt();
 
-        System.out.println("Tic Tac Toe Board:");
-
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
-        }
+        convertSlot(slot);
     }
 }
