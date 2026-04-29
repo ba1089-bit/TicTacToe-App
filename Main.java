@@ -1,21 +1,30 @@
+import java.util.Random;
+
 public class Main {
     public static void main(String[] args) {
 
-        char[][] board = new char[3][3];
+        String player1 = "Player 1";
+        String player2 = "Player 2";
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
+        char symbol1, symbol2;
+        String currentPlayer;
+
+        Random random = new Random();
+        int toss = random.nextInt(2); // 0 or 1
+
+        if (toss == 0) {
+            currentPlayer = player1;
+            symbol1 = 'X';
+            symbol2 = 'O';
+        } else {
+            currentPlayer = player2;
+            symbol1 = 'O';
+            symbol2 = 'X';
         }
 
-        System.out.println("Tic Tac Toe Board:");
-
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
-        }
+        System.out.println("Toss Result Completed");
+        System.out.println(currentPlayer + " starts first.");
+        System.out.println(player1 + " Symbol: " + symbol1);
+        System.out.println(player2 + " Symbol: " + symbol2);
     }
 }
