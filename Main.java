@@ -1,21 +1,34 @@
 public class Main {
-    public static void main(String[] args) {
 
-        char[][] board = new char[3][3];
+    // Method to validate move
+    public static boolean isValidMove(char[][] board, int row, int col) {
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
         }
 
-        System.out.println("Tic Tac Toe Board:");
+        if (board[row][col] != '-') {
+            return false;
+        }
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
+        return true;
+    }
+
+    public static void main(String[] args) {
+
+        char[][] board = {
+            {'-', '-', '-'},
+            {'-', '-', '-'},
+            {'-', '-', '-'}
+        };
+
+        int row = 1;
+        int col = 1;
+
+        if (isValidMove(board, row, col)) {
+            System.out.println("Move Accepted");
+        } else {
+            System.out.println("Move Rejected");
         }
     }
 }
